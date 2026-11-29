@@ -3,7 +3,7 @@ type: doc
 name: testing-strategy
 description: Test frameworks, patterns, coverage requirements, and quality gates
 category: testing
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

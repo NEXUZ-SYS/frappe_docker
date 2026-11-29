@@ -3,130 +3,170 @@ type: doc
 name: project-overview
 description: High-level overview of the project, its purpose, and key components
 category: overview
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---
 
 ## Project Overview
 
-`frappe_docker` is the official Docker orchestration repository for the
-Frappe Framework and ERPNext. It does not contain application source
-code. Instead, it ships:
+`frappe_docker` é o repositório oficial de orquestração Docker do
+Frappe Framework e do ERPNext. Ele não contém código de aplicação:
+empacota as releases upstream em imagens, expõe um `compose.yaml`
+base + biblioteca de `overrides/`, hospeda um site VitePress em
+`docs/` e mantém uma suíte de testes de integração em `tests/`.
 
-- Containerfiles that build production, custom, layered and development
-  images of Frappe/ERPNext.
-- A base `compose.yaml` plus a library of orthogonal `overrides/` files
-  that let operators assemble deployment topologies (Traefik, nginx-proxy,
-  HTTPS, MariaDB, Postgres, Redis, multi-bench, backups).
-- A VitePress documentation site under `docs/` that walks users from
-  first boot to production hardening.
-- A pytest-based integration harness under `tests/` that drives
-  `docker compose` and asserts the stack behaves correctly.
+Em cima desse upstream, este fork mantém a área `nxz/`, com scripts
+e overrides usados pelo time NEXUZ/AI para subir benches locais com
+chaves de API rotativas e o app `payments` instalado.
 
 ## Codebase Reference
 
-- `README.md` - top-level entry point and orientation.
-- `docs/getting-started.md` - ~32KB end-to-end walkthrough.
-- `docs/index.md` and `docs/01-getting-started/` through
-  `docs/09-concepts/` - VitePress site, numbered sections.
-- `CONTRIBUTING.md` - contribution guidelines.
-- `MAINTAINERS.md` - current maintainers.
+> **Semantic Snapshot**: use `context({ action: "getMap", section: "all" })`
+> para gerar stack, camadas, arquivos-chave e dependências em tempo
+> real. Os comentários abaixo apenas resumem o snapshot atual.
+
+- `README.md` — ponto de entrada upstream.
+- `docs/getting-started.md` (~32 KB) e o site VitePress
+  `docs/01-getting-started/` … `docs/09-concepts/`.
+- `docs/nxz/` — guia operacional do fork NXZ (lifecycle,
+  apps-workflow, access-contract, api-access, troubleshooting).
+- `CONTRIBUTING.md`, `MAINTAINERS.md`, `CODE_OF_CONDUCT.md`,
+  `AGENTS.md`.
 
 ## Quick Facts
 
-- Language mix: Python, YAML, Shell, Dockerfile.
-- License: MIT.
-- No built-in application code - this repo packages external Frappe and
-  ERPNext releases.
-- Branching: trunk-based on `main` with PR reviews.
-- Commit style: conventional (`fix:`, `docs:`, `chore:`, `feat:`).
-- CI: GitHub Actions in `.github/workflows/` (8 workflows).
-- Images are published to Docker Hub under `frappe/erpnext` (and
-  companion tags) via the build workflows.
+- Root: `/home/walterfrey/Documentos/code/frappe_docker`.
+- Linguagens: Python, YAML, Shell, Dockerfile, Markdown.
+- Licença: MIT.
+- Branch principal: `main` (trunk-based, PRs revisados).
+- Estilo de commit: conventional (`fix:`, `feat:`, `docs:`,
+  `chore:`); o fork prefixa com escopo `nxz` quando aplicável.
+- CI: GitHub Actions, 8 workflows em `.github/workflows/`.
+- Imagens publicadas em `frappe/erpnext` no Docker Hub via os
+  workflows de build.
+- Semantic snapshot: `context({ action: "getMap", section: "all" })`.
 
 ## Entry Points
 
-- `compose.yaml` - base production compose.
-- `pwd.yml` - Play with Docker demo compose.
-- `images/production/Containerfile` - default image build.
-- `images/custom/Containerfile` / `images/layered/Containerfile` -
-  downstream customization image builds.
-- `images/bench/Dockerfile` - development bench image.
-- `development/installer.py` - CLI helper for creating a dev bench and
-  a site inside it.
+- `compose.yaml` — compose base de produção.
+- `pwd.yml` — stack de demonstração (Play with Docker).
+- `images/production/Containerfile` — build padrão.
+- `images/custom/Containerfile` e `images/layered/Containerfile`
+  — customizações downstream.
+- `images/bench/Dockerfile` — imagem de desenvolvimento (bench).
+- `development/installer.py` — CLI auxiliar para criar bench e site
+  de desenvolvimento.
+- `nxz/up.sh`, `nxz/down.sh`, `nxz/reset.sh`, `nxz/build.sh`,
+  `nxz/gen-api-key.sh` — lifecycle do fork NXZ.
+- `nxz/compose.create-site.yaml` — compose auxiliar para criar
+  sites do NXZ.
 
 ## Key Exports
 
-Compose services exposed by `compose.yaml`:
+Serviços compose expostos por `compose.yaml`:
+`configurator`, `backend`, `frontend`, `websocket`, `queue-short`,
+`queue-long`, `scheduler`.
 
-- `configurator`, `backend`, `frontend`, `websocket`, `queue-short`,
-  `queue-long`, `scheduler`.
+Helpers de teste em `tests/`:
 
-Test helpers exported from `tests/`:
-
-- `Compose`, `check_url_content`, `wait_for_url` (from `tests/utils.py`).
-- `S3ServiceResult`, pytest fixtures `env_file`, `compose`,
+- `Compose`, `check_url_content`, `wait_for_url` em
+  `tests/utils.py`.
+- `S3ServiceResult` e fixtures pytest `env_file`, `compose`,
   `frappe_setup`, `frappe_site`, `erpnext_setup`, `erpnext_site`,
-  `postgres_setup`, `python_path`, `s3_service` (from
-  `tests/conftest.py`).
-- Integration tests and classes `test_endpoints`, `test_https`,
-  `test_push_backup`, `TestErpnext`, `TestPostgres`, etc.
+  `postgres_setup`, `python_path`, `s3_service` em
+  `tests/conftest.py`.
+- Suíte de integração: `test_endpoints`, `test_assets_endpoint`,
+  `test_files_reachable`, `test_files_html_security_headers`,
+  `test_frappe_connections_in_backends`, `test_push_backup`,
+  `test_https`, `TestErpnext`, `TestPostgres`,
+  `test_links_in_backends` em `tests/test_frappe_docker.py`.
 
-## File Structure
+## File Structure & Code Organization
 
 ```
 frappe_docker/
-├── compose.yaml             # base compose topology
-├── pwd.yml                  # Play-with-Docker demo stack
-├── docker-bake.hcl          # buildx bake spec for all images
-├── example.env              # reference environment file
-├── install_x11_deps.sh      # shell helper for X11 in dev containers
-├── images/                  # 4 image variants
+├── compose.yaml             # compose base de produção
+├── pwd.yml                  # demo Play-with-Docker
+├── docker-bake.hcl          # spec buildx para todas as imagens
+├── example.env              # variáveis de referência
+├── install_x11_deps.sh      # helper X11 para containers de dev
+├── images/                  # 4 variantes de imagem
 │   ├── production/Containerfile
 │   ├── custom/Containerfile
 │   ├── layered/Containerfile
 │   └── bench/Dockerfile
-├── overrides/               # 17 compose override files
-├── docs/                    # VitePress documentation site (01-09)
-├── tests/                   # pytest integration suite
-├── development/             # installer.py + VS Code devcontainer
-├── devcontainer-example/    # standalone devcontainer sample
-├── resources/               # helper scripts used by images/overrides
-└── .github/workflows/       # 8 CI workflows
+├── overrides/               # 17 overrides compose
+├── docs/                    # site VitePress (seções 01-09 + nxz/)
+├── tests/                   # suíte de integração pytest
+├── development/             # installer.py + devcontainer VS Code
+├── devcontainer-example/    # devcontainer standalone
+├── resources/               # helpers usados por imagens/overrides
+├── nxz/                     # fork NXZ: scripts de lifecycle + apps.json
+└── .github/workflows/       # 8 workflows de CI
 ```
 
 ## Technology Stack Summary
 
-- Docker + `docker compose` v2.
-- Docker Buildx + `docker-bake.hcl` for multi-target image builds.
-- Python 3.10.6 (CI lint), 3.11.6 (v15 image), 3.14.2 (v16 image).
-- Node.js 20.19.2 (v15 image), 24.12.0 (v16 image).
-- VitePress documentation site built with pnpm
-  (`docs/package.json`, `docs/pnpm-lock.yaml`).
-- pre-commit with black, isort, pyupgrade, prettier, codespell,
+- Docker Engine + `docker compose` v2.
+- Docker Buildx + `docker-bake.hcl` para builds multi-target.
+- Python 3.10.6 (lint CI), 3.11.6 (imagem v15), 3.14.2 (imagem v16).
+- Node.js 20.19.2 (imagem v15), 24.12.0 (imagem v16).
+- VitePress + pnpm para o site (`docs/package.json`,
+  `docs/pnpm-lock.yaml`).
+- Pre-commit: black, isort, pyupgrade, prettier, codespell,
   shellcheck, shfmt.
-- GitHub Actions CI, with reusable `docker-build-push.yml`.
-- Pytest + httpx/requests for integration testing.
+- GitHub Actions com workflow reutilizável `docker-build-push.yml`.
+- Pytest + httpx/requests para testes de integração.
+
+## Core Framework Stack
+
+- **Runtime de imagens:** Debian Bookworm (slim) com bench, gunicorn,
+  socketio e nginx empacotados pelo Frappe upstream.
+- **Banco:** MariaDB (default) ou Postgres, selecionados via
+  overrides `mariadb*.yaml` ou `postgres.yaml`.
+- **Cache/fila:** Redis (override `redis.yaml`), com filas separadas
+  para queue-short e queue-long.
+- **Reverse proxy:** Traefik (`traefik*.yaml`) ou nginx-proxy
+  (`nginxproxy*.yaml`), com opção `noproxy.yaml`.
+
+## UI & Interaction Libraries
+
+- O site `docs/` usa VitePress com tema padrão; assets em
+  `docs/.vitepress/` e `docs/public/`.
+- `install_x11_deps.sh` instala dependências X11 para containers de
+  dev que rodam o cliente do VS Code com GUI.
+
+## Development Tools Overview
+
+- `development/installer.py` — cria bench, instala apps e gera site
+  de desenvolvimento.
+- `development/vscode-example/` — devcontainer pronto para abrir o
+  bench no VS Code.
+- `nxz/up.sh`, `nxz/down.sh`, `nxz/reset.sh` — lifecycle do fork
+  NXZ; `nxz/gen-api-key.sh` rotaciona `api_key`/`api_secret`.
+- Ver `tooling.md` para a referência completa de comandos.
 
 ## Getting Started Checklist
 
-1. Install Docker Engine and Docker Compose v2.
-2. Clone the repo and copy `example.env` to `.env`; review the variables
-   (`ERPNEXT_VERSION`, `DB_PASSWORD`, proxy hosts, etc.).
-3. Boot the demo stack: `docker compose -f pwd.yml up -d`.
-4. Read `docs/getting-started.md` for a production-style walkthrough.
-5. Pick your reverse-proxy and DB overrides from `overrides/` and
-   compose them with the base file.
-6. (Optional) Open the repo in VS Code using the devcontainer in
-   `development/vscode-example/` for bench-based development.
+1. Instalar Docker Engine e Docker Compose v2.
+2. Clonar o repo e copiar `example.env` para `.env`; revisar
+   `ERPNEXT_VERSION`, `DB_PASSWORD` e variáveis de proxy.
+3. Subir a demo: `docker compose -f pwd.yml up -d`.
+4. Ler `docs/getting-started.md` para um passo a passo de produção.
+5. Compor overrides de proxy e DB de `overrides/` com o `compose.yaml`
+   base conforme a topologia desejada.
+6. (Opcional) Abrir o repo no VS Code com o devcontainer em
+   `development/vscode-example/` para desenvolvimento via bench.
+7. (NXZ) Rodar `nxz/up.sh` para subir o bench local; usar
+   `nxz/gen-api-key.sh <usuario>` para gerar credenciais.
 
 ## Next Steps
 
-- Architecture details: `.context/docs/architecture.md`.
-- Request and service topology: `.context/docs/data-flow.md`.
-- Process and branching: `.context/docs/development-workflow.md`.
-- Tests: `.context/docs/testing-strategy.md`.
-- Security surface: `.context/docs/security.md`.
-- Tooling reference: `.context/docs/tooling.md`.
-- Vocabulary: `.context/docs/glossary.md`.
+- Arquitetura: `.context/docs/architecture.md`.
+- Topologia de requests e serviços: `.context/docs/data-flow.md`.
+- Processo e branching: `.context/docs/development-workflow.md`.
+- Testes: `.context/docs/testing-strategy.md`.
+- Superfície de segurança: `.context/docs/security.md`.
+- Tooling: `.context/docs/tooling.md`.
+- Glossário: `.context/docs/glossary.md`.

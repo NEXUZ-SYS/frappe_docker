@@ -4,7 +4,7 @@ name: Api Design
 description: Design RESTful APIs following best practices. Use when Designing new API endpoints, Restructuring existing APIs, or Planning API versioning strategy
 skillSlug: api-design
 phases: [P, R]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

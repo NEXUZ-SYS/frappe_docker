@@ -3,7 +3,7 @@ type: doc
 name: glossary
 description: Project terminology, type definitions, domain entities, and business rules
 category: glossary
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

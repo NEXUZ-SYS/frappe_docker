@@ -4,7 +4,7 @@ name: Security Audit
 description: Review code and infrastructure for security weaknesses. Use when Reviewing code for security vulnerabilities, Assessing authentication/authorization, or Checking for OWASP top 10 issues
 skillSlug: security-audit
 phases: [R, V]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

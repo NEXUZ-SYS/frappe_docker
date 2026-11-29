@@ -4,7 +4,7 @@ name: Test Writer
 description: Write comprehensive unit and integration tests
 agentType: test-writer
 phases: [E, V]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

@@ -4,7 +4,7 @@ name: Code Reviewer
 description: Review code changes for quality, style, and best practices
 agentType: code-reviewer
 phases: [R, V]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

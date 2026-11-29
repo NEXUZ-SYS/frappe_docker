@@ -4,7 +4,7 @@ name: Refactoring Specialist
 description: Identify code smells and improvement opportunities
 agentType: refactoring-specialist
 phases: [E]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

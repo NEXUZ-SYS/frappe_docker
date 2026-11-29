@@ -6,8 +6,7 @@ git:
   strategy: branch-flow
   protectedBranches: [main, develop]
   prCli: gh
-  branchProtection: false
-  autoFinish: true
+  branchProtection: true
 
 mempalace:
   enabled: true

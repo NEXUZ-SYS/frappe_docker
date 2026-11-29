@@ -4,7 +4,7 @@ name: Documentation Writer
 description: Create clear, comprehensive documentation
 agentType: documentation-writer
 phases: [P, C]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

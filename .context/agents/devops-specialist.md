@@ -4,7 +4,7 @@ name: Devops Specialist
 description: Design and maintain CI/CD pipelines
 agentType: devops-specialist
 phases: [E, C]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

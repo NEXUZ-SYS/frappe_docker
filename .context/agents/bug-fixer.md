@@ -4,7 +4,7 @@ name: Bug Fixer
 description: Analyze bug reports and error messages
 agentType: bug-fixer
 phases: [E, V]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

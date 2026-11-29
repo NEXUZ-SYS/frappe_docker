@@ -4,7 +4,7 @@ name: Feature Breakdown
 description: Break down features into implementable tasks. Use when Planning new feature implementation, Breaking large tasks into smaller pieces, or Creating implementation roadmap
 skillSlug: feature-breakdown
 phases: [P]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

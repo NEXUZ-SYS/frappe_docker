@@ -4,7 +4,7 @@ name: Architect Specialist
 description: Design overall system architecture and patterns
 agentType: architect-specialist
 phases: [P, R]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---

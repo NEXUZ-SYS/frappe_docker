@@ -3,7 +3,7 @@ type: doc
 name: tooling
 description: Scripts, IDE settings, automation, and developer productivity tips
 category: tooling
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---
@@ -86,6 +86,28 @@ Workflows in `.github/workflows/`:
   building custom or layered images.
 - `install_x11_deps.sh` - installs X11 dependencies needed for browser
   testing inside the devcontainer.
+
+## NXZ Fork Tooling
+
+Este fork mantém em `nxz/` um conjunto de scripts para subir o stack
+localmente com o app `payments` pré-instalado e gerar credenciais
+para o time AI:
+
+- `nxz/up.sh` — sobe `compose.yaml` + overrides do NXZ (`-p nxz-stack`).
+- `nxz/down.sh` — derruba o stack preservando volumes.
+- `nxz/reset.sh` — derruba e remove volumes (`db-data`, `sites`,
+  `redis-*`); útil para reinstalar do zero.
+- `nxz/build.sh` — invoca `docker buildx bake` direcionando para a
+  imagem customizada do NXZ (apps definidos em `nxz/apps.json`).
+- `nxz/gen-api-key.sh <usuario>` — chama o backend dentro do bench
+  para gerar `api_key`/`api_secret` e grava em `nxz/.secrets/`.
+- `nxz/compose.create-site.yaml` — compose auxiliar usado por
+  `up.sh` para criar o site na primeira execução.
+
+Documentação operacional do fork: `docs/nxz/index.md`,
+`docs/nxz/lifecycle.md`, `docs/nxz/apps-workflow.md`,
+`docs/nxz/api-access.md`, `docs/nxz/access-contract.md`,
+`docs/nxz/troubleshooting.md`.
 
 ## Editor Config
 

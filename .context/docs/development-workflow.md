@@ -3,7 +3,7 @@ type: doc
 name: development-workflow
 description: Day-to-day engineering processes, branching, and contribution guidelines
 category: workflow
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---
@@ -47,6 +47,12 @@ by upstream Frappe/ERPNext releases.
 - **Image iteration:** rebuild locally with
   `docker buildx bake -f docker-bake.hcl <target>` or by pointing
   `docker build` at the relevant `images/*/Containerfile`.
+- **NXZ lifecycle scripts:** `nxz/up.sh`, `nxz/down.sh`,
+  `nxz/reset.sh` e `nxz/build.sh` orquestram um bench local com o
+  app `payments` instalado. Use `nxz/gen-api-key.sh <usuario>` para
+  rotacionar `api_key`/`api_secret` quando entregar acesso a
+  consumidores AI. Detalhes em `docs/nxz/lifecycle.md` e
+  `docs/nxz/api-access.md`.
 
 ## Code Review Expectations
 

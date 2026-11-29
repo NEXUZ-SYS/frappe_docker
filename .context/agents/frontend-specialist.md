@@ -4,7 +4,7 @@ name: Frontend Specialist
 description: Design and implement user interfaces
 agentType: frontend-specialist
 phases: [P, E]
-generated: 2026-04-21
+generated: 2026-05-14
 status: filled
 scaffoldVersion: "2.0.0"
 ---
